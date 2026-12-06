@@ -350,7 +350,72 @@ async function fetchBoard() {
     }
 }
 
-function downloadArt() {
+function dataUrlToBlob(dataUrl) {
+    const [meta, base64] = dataUrl.split(",");
+    const mime = (meta.match(/:(.*?);/) || [])[1] || "image/png";
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+    return new Blob([bytes], { type: mime });
+}
+
+function isIOSDevice() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent)
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function showImagePreview(dataUrl) {
+    const previous = document.querySelector(".image-modal");
+    if (previous) previous.remove();
+
+    const modal = document.createElement("div");
+    modal.className = "image-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Сохранение PNG");
+
+    const card = document.createElement("div");
+    card.className = "image-modal-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "PNG готов";
+
+    const image = document.createElement("img");
+    image.src = dataUrl;
+    image.alt = "Арт с холста «Пиксель-баттл ПИ»";
+
+    const hint = document.createElement("p");
+    hint.className = "image-modal-hint";
+    hint.textContent = "Нажми и удерживай картинку, затем выбери «Сохранить в Фото».";
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "btn image-modal-close";
+    closeButton.textContent = "Закрыть";
+
+    const closeModal = () => {
+        modal.remove();
+        document.removeEventListener("keydown", onKeydown);
+    };
+    const onKeydown = (event) => {
+        if (event.key === "Escape") closeModal();
+    };
+
+    closeButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", onKeydown);
+
+    card.append(title, image, hint, closeButton);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+    closeButton.focus();
+}
+
+async function downloadArt() {
     const scale = 20;
     const canvas = document.createElement("canvas");
     canvas.width = GRID_SIZE * scale;
@@ -365,10 +430,62 @@ function downloadArt() {
         }
     }
 
+    const dataUrl = canvas.toDataURL("image/png");
+    const blob = dataUrlToBlob(dataUrl);
+    const fileName = "group-pixel-art.png";
+
+    if (isIOSDevice()) {
+        let file = null;
+        try {
+            file = new File([blob], fileName, { type: "image/png" });
+        } catch (error) {
+            file = null;
+        }
+
+        let canShareFile = false;
+        try {
+            canShareFile = Boolean(
+                file
+                && navigator.share
+                && navigator.canShare
+                && navigator.canShare({ files: [file] })
+            );
+        } catch (error) {
+            canShareFile = false;
+        }
+
+        if (canShareFile) {
+            try {
+                await navigator.share({
+                    files: [file],
+                    title: "Пиксель-баттл ПИ — PNG",
+                });
+                setStatus("✅ Сохрани PNG из меню «Поделиться»");
+                return;
+            } catch (error) {
+                if (error && error.name === "AbortError") {
+                    setStatus("Сохранение отменено");
+                    return;
+                }
+            }
+        }
+
+        showImagePreview(dataUrl);
+        setStatus("✅ Удерживай картинку, чтобы сохранить");
+        return;
+    }
+
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.download = "group-pixel-art.png";
-    link.href = canvas.toDataURL("image/png");
+    link.href = url;
+    link.download = fileName;
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
     link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    setStatus("✅ PNG сохраняется...");
 }
 
 themeBtn.addEventListener("click", () => {
@@ -377,7 +494,11 @@ themeBtn.addEventListener("click", () => {
     saveTheme(isLight);
 });
 
-downloadBtn.addEventListener("click", downloadArt);
+downloadBtn.addEventListener("click", () => {
+    downloadArt().catch(() => {
+        setStatus("⚠️ Не удалось сохранить PNG");
+    });
+});
 
 customPicker.addEventListener("input", (event) => selectColor(event.target.value));
 
