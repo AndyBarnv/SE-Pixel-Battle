@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ code }} | Andrew Baranov</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/error.css') }}">
+</head>
+<body>
+    <main class="error-card">
+        <p class="error-code">{{ code }}</p>
+        <h1>Что-то пошло не так</h1>
+        <p class="error-message">{{ message }}</p>
+        <a class="error-link" href="{{ url_for('main.index') }}">Вернуться на главную</a>
+    </main>
+</body>
+</html>
