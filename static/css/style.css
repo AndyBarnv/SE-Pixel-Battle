@@ -1,0 +1,386 @@
+/* ===== Шрифты ===== */
+@font-face {
+  font-family: 'Soledago';
+  src: url('../fonts/Soledago.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Темы ===== */
+:root {
+  --left-bg: #FAF9F6;
+  --left-text: #EB8568;
+  --left-text-2: #3F3F46;
+  --tile-bg: rgba(24, 24, 27, 0.04);
+  --tile-hover: rgba(245, 208, 197, 0.45);
+  --right-bg: #3B4D7B;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --right-text: #FAF9F6;
+  --right-text-2: #E2E8F0;
+  --accent: #F5D0C5;
+  --accent-text: #0B1120;
+  --panel-bg: rgba(255, 255, 255, 0.6);
+  --panel-border: rgba(24, 24, 27, 0.12);
+  --arc-fill: #B9795F;
+  --glow-opacity: 0.75;
+}
+
+[data-theme="dark"] {
+  --left-bg: #0B1120;
+  --left-text: #EB8568;
+  --left-text-2: #CBD5E1;
+  --tile-bg: rgba(255, 255, 255, 0.04);
+  --tile-hover: rgba(245, 208, 197, 0.14);
+  --right-bg: #283556;
+  --card-bg: rgba(11, 17, 32, 0.35);
+  --card-border: rgba(245, 208, 197, 0.18);
+  --right-text: #F8FAFC;
+  --right-text-2: #CBD5E1;
+  --accent: #F5D0C5;
+  --accent-text: #0B1120;
+  --panel-bg: rgba(11, 17, 32, 0.6);
+  --panel-border: rgba(245, 208, 197, 0.2);
+  --arc-fill: #F5D0C5;
+  --glow-opacity: 0.4;
+}
+
+/* ===== База ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto Slab', ui-serif, Georgia, serif;
+  background: var(--left-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ===== Колонки ===== */
+.col-left {
+  background: var(--left-bg);
+  color: var(--left-text);
+  overflow-x: clip;
+}
+
+.col-right {
+  background: var(--right-bg);
+  color: var(--right-text);
+  overflow-x: clip;
+}
+
+.text-sec {
+  color: var(--left-text-2);
+}
+
+.text-r-sec {
+  color: var(--right-text-2);
+}
+
+/* ===== Верхняя панель ===== */
+.topbar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  padding: .3rem 1.1rem;
+  border-radius: 9999px;
+  line-height: 2.5rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(11, 17, 32, 0.18);
+  color: var(--left-text-2);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+.topbar-link:hover {
+  background: var(--tile-hover);
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  padding: .3rem;
+  border-radius: 9999px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(11, 17, 32, 0.18);
+}
+
+.panel button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--left-text-2);
+  transition: background .2s;
+}
+
+.panel button:hover {
+  background: var(--tile-hover);
+}
+
+.panel svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ===== Hero-баннер ===== */
+.hero-banner {
+  background: #F5D0C5;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.banner-name {
+  font-weight: 800;
+  color: #EB8568;
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  white-space: pre-line;
+}
+
+.portrait-hero {
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  position: relative;
+  bottom: -1px;
+}
+
+@media (max-width: 1023.98px) {
+  .portrait-hero {
+    border-bottom-right-radius: 24px;
+  }
+}
+
+/* ===== Подпись Soli Deo Gloria ===== */
+.sdg {
+  width: clamp(230px, 27vw, 330px);
+  display: block;
+  margin: 3rem auto .5rem;
+}
+
+.sdg text {
+  font-family: 'Soledago', 'Caveat', cursive;
+  font-size: 47.33px;
+  fill: var(--arc-fill);
+  letter-spacing: .02em;
+}
+
+/* ===== Плашки и теги ===== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: 9999px;
+  padding: .35rem .9rem;
+  font-size: .78rem;
+  font-weight: 500;
+}
+
+.chip {
+  display: inline-block;
+  border: 1px solid var(--card-border);
+  border-radius: 9999px;
+  padding: .22rem .7rem;
+  font-size: .7rem;
+  color: var(--right-text-2);
+  white-space: nowrap;
+}
+
+/* ===== Карточки и кнопки ===== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  transition: border-color .25s, transform .25s;
+}
+
+.card:hover {
+  border-color: rgba(245, 208, 197, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 9999px;
+  padding: .5rem 1.1rem;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--right-text);
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.btn:hover {
+  background: rgba(245, 208, 197, 0.14);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: #F8DCD3;
+}
+
+.btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* ===== Плитки ===== */
+.tile {
+  background: var(--tile-bg);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: background .25s, transform .25s, box-shadow .25s;
+  cursor: default;
+}
+
+.tile:hover {
+  background: var(--tile-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(11, 17, 32, 0.12);
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+
+.tile:hover img {
+  transform: scale(1.06);
+}
+
+.tile-name {
+  margin-top: .5rem;
+  font-size: .9rem;
+  line-height: 1.25;
+  font-weight: 500;
+  text-align: center;
+  color: var(--left-text-2);
+}
+
+.tile-author {
+  margin-top: .15rem;
+  font-size: .85rem;
+  line-height: 1.3;
+  font-weight: 400;
+  text-align: center;
+  color: var(--left-text-2);
+  opacity: .75;
+}
+
+/* ===== Мини-заголовки ===== */
+.mini {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--left-text-2);
+}
+
+.mini::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ===== Toast ===== */
+#toast {
+  position: fixed;
+  bottom: 1.6rem;
+  left: 50%;
+  z-index: 60;
+  transform: translate(-50%, 1rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  background: #0B1120;
+  color: #F5D0C5;
+  border: 1px solid rgba(245, 208, 197, 0.4);
+  padding: .7rem 1.4rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem;
+  box-shadow: 0 8px 24px rgba(11, 17, 32, 0.35);
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ===== Скроллбар ===== */
+.col-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.col-scroll::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, .35);
+  border-radius: 8px;
+}
+
+.col-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
