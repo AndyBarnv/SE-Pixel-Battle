@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Пиксель-баттл группы | /magic</title>
+    <title>Пиксель-баттл ПИ | /magic</title>
     <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='images/icons/rainbow.png') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icons/rainbow.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/magic.css') }}">
@@ -25,7 +25,7 @@
             {% if user.avatar %}<img src="{{ user.avatar }}" alt="Аватар {{ user.name }}">{% endif %}
             <div>
                 <div class="user-name">{{ user.name }}</div>
-                <div class="user-meta">Пиксель-баттл группы • {{ grid_size }}×{{ grid_size }}</div>
+                <div class="user-meta">Пиксель-баттл ПИ • {{ grid_size }}×{{ grid_size }}</div>
             </div>
             <div class="online-pill" title="Активны на холсте прямо сейчас">
                 <span class="online-dot"></span>
@@ -60,7 +60,7 @@
                 <span class="hint">+1 заряд каждые {{ recharge_sec }} сек</span>
             </div>
             <div class="cooldown-bar-bg"><div id="cooldown-bar"></div></div>
-            <div id="status" role="status" aria-live="polite">Зажми ЛКМ и веди, чтобы рисовать • ПКМ — пипетка</div>
+            <div id="status" role="status" aria-live="polite"><span class="status-desktop">Зажми ЛКМ и веди, чтобы рисовать • ПКМ — пипетка</span><span class="status-mobile">Коснись клетки, чтобы закрасить</span></div>
         </div>
 
         <div class="sidebar">

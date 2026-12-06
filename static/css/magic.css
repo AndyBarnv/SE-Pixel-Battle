@@ -297,6 +297,10 @@ body {
   height: 18px;
 }
 
+.status-mobile {
+  display: none;
+}
+
 .sidebar {
   width: 320px;
   display: flex;
@@ -472,5 +476,13 @@ body {
 
   .event-item {
     align-items: flex-start;
+  }
+
+  .status-desktop {
+    display: none;
+  }
+
+  .status-mobile {
+    display: inline;
   }
 }
