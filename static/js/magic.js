@@ -115,7 +115,7 @@ function buildPalette() {
 }
 
 function buildGrid() {
-    gridEl.style.gridTemplateColumns = "repeat(" + GRID_SIZE + ", 13px)";
+    gridEl.style.setProperty("--grid-size", GRID_SIZE);
     const fragment = document.createDocumentFragment();
 
     for (let y = 0; y < GRID_SIZE; y++) {
@@ -260,6 +260,7 @@ function renderLeaders(leaders) {
         }
 
         const name = document.createElement("span");
+        name.className = "leader-name";
         name.textContent = leader.name;
         left.appendChild(name);
 
@@ -300,6 +301,7 @@ function renderEvents(events) {
         dot.style.background = event.color;
 
         const text = document.createElement("div");
+        text.className = "event-text";
         text.textContent = event.text;
 
         left.appendChild(dot);
