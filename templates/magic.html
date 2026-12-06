@@ -6,6 +6,8 @@
     <meta name="color-scheme" content="dark light">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Пиксель-баттл группы | /magic</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='images/icons/rainbow.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/icons/rainbow.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/magic.css') }}">
     <script src="{{ url_for('static', filename='js/magic.js') }}" defer></script>
 </head>
