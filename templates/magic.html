@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Пиксель-баттл группы | /magic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/magic.css') }}">
+    <script src="{{ url_for('static', filename='js/magic.js') }}" defer></script>
+</head>
+<body
+    data-grid-size="{{ grid_size }}"
+    data-max-charges="{{ max_charges }}"
+    data-recharge-sec="{{ recharge_sec }}"
+    data-board-url="{{ url_for('board.get_board') }}"
+    data-paint-url="{{ url_for('board.paint') }}"
+    data-login-url="{{ url_for('auth.login') }}"
+>
+
+    <div class="topbar">
+        <div class="user-info">
+            {% if user.avatar %}<img src="{{ user.avatar }}" alt="Аватар {{ user.name }}">{% endif %}
+            <div>
+                <div class="user-name">{{ user.name }}</div>
+                <div class="user-meta">Пиксель-баттл группы • {{ grid_size }}×{{ grid_size }}</div>
+            </div>
+            <div class="online-pill" title="Активны на холсте прямо сейчас">
+                <span class="online-dot"></span>
+                <span id="online-count" aria-live="polite">В сети: 1</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <button class="btn" id="theme-btn" type="button" title="Сменить тему" aria-label="Сменить тему">☀️</button>
+            <button class="btn btn-primary" id="download-btn" type="button">📸 Скачать арт (.PNG)</button>
+            <form class="logout-form" method="post" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn" type="submit">Выйти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="workspace">
+        <div class="canvas-card">
+            <div class="toolbar" id="palette">
+                <div class="hex-box" title="Введите HEX-код цвета (например #ff4500)">
+                    <input type="color" id="custom-color" value="#ff4500" aria-label="Выбрать цвет">
+                    <input type="text" id="hex-input" value="#ff4500" maxlength="7" spellcheck="false" aria-label="HEX-код цвета">
+                </div>
+            </div>
+
+            <div id="grid-wrapper">
+                <div id="grid" role="grid" aria-label="Пиксельный холст"></div>
+            </div>
+
+            <div class="energy-row">
+                <span>⚡ Обойма пикселей: <span id="charge-text">{{ max_charges|int }} / {{ max_charges|int }}</span></span>
+                <span class="hint">+1 заряд каждые {{ recharge_sec }} сек</span>
+            </div>
+            <div class="cooldown-bar-bg"><div id="cooldown-bar"></div></div>
+            <div id="status" role="status" aria-live="polite">Зажми ЛКМ и веди, чтобы рисовать • ПКМ — пипетка</div>
+        </div>
+
+        <div class="sidebar">
+            <div class="panel">
+                <h3>
+                    <span>🏆 Контроль территории</span>
+                    <span class="panel-hint">Топ-5</span>
+                </h3>
+                <div id="leaders">Пока пусто — захвати первый пиксель!</div>
+            </div>
+
+            <div class="panel">
+                <h3>⚡ Прямой эфир</h3>
+                <div class="event-list" id="events" aria-live="polite">Ожидаем первых ходов...</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
