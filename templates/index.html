@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Andrew Baranov is a Software Engineering student at SPbU. Backend · Go · System Design.">
+<title>Andrew Baranov — Software Engineering student at SPbU</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/svg/portrait.svg') }}" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="topbar-link" href="{{ url_for('main.magic') }}">Magic button</a>
+  <div class="panel" role="toolbar" aria-label="Language and theme">
+    <button id="langBtn" title="Switch language" aria-label="Switch language">EN</button>
+    <button id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+  </div>
+</div>
+
+<main class="grid grid-cols-1 lg:grid-cols-8 lg:min-h-screen">
+
+  <header class="hero-banner relative z-20 mx-4 mt-32 rounded-3xl lg:mx-0 lg:mt-[150px] lg:h-[310px] lg:col-start-5 lg:col-span-4 lg:row-start-1 lg:rounded-l-[18px] lg:rounded-r-none">
+    <div class="self-end py-6 pl-7 lg:py-0 lg:pb-[14px] lg:pl-5">
+      <div class="banner-name" data-i18n="name_full">Андрей
+Баранов</div>
+    </div>
+    <img src="{{ url_for('static', filename='images/svg/portrait.svg') }}" alt="Portrait of Andrew Baranov" class="portrait-hero h-48 -mt-8 lg:mt-0 lg:h-[370px] lg:mr">
+  </header>
+
+  <section class="col-left lg:col-start-1 lg:col-span-5 lg:row-start-1">
+    <div class="px-6 sm:px-10 lg:pl-20 lg:pr-[calc(12.5vw+2rem)] pt-20 lg:pt-[100px] pb-10 sm:pb-12 lg:pb-16">
+
+      <h1 class="text-2xl lg:text-[36px] lg:leading-[40px] font-bold tracking-tight" data-i18n="h1">Привет!</h1>
+
+      <p class="mt-5 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="intro"></p>
+
+      <h2 class="mt-12 text-2xl font-bold tracking-tight" data-i18n="been_title">Где я был?</h2>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <span class="pill mono" data-i18n="badge1">2007 — 2025 · Майкоп</span>
+        <span class="pill mono" data-i18n="badge2">2025 — н.в. · Санкт-Петербург, СПбГУ</span>
+      </div>
+      <p class="mt-5 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="bio1"></p>
+      <p class="mt-5 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="bio2"></p>
+
+      <h2 class="mt-12 text-2xl font-bold tracking-tight" data-i18n="hobbies_title">Хобби</h2>
+
+      <div class="mt-6 space-y-8">
+        <div>
+          <span class="mini" data-i18n="h_coffee">Кофе</span>
+          <p class="mt-2.5 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="h_coffee_t"></p>
+        </div>
+
+        <div>
+          <span class="mini" data-i18n="h_run">Бег</span>
+          <p class="mt-2.5 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="h_run_t"></p>
+        </div>
+
+        <div>
+          <span class="mini" data-i18n="h_music">Музыка</span>
+          <p class="mt-2.5 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="h_music_t"></p>
+          <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-4">
+            <div class="w-[calc(50%_-_0.5rem)] sm:w-[calc((100%_-_2rem)/3)]">
+              <div class="tile"><div class="aspect-square overflow-hidden"><img src="{{ url_for('static', filename='images/music/patrick-watson.webp') }}" alt="Patrick Watson" loading="lazy"></div></div>
+              <div class="tile-name">Patrick Watson</div>
+            </div>
+            <div class="w-[calc(50%_-_0.5rem)] sm:w-[calc((100%_-_2rem)/3)]">
+              <div class="tile"><div class="aspect-square overflow-hidden"><img src="{{ url_for('static', filename='images/music/stephen-sanchez.webp') }}" alt="Stephen Sanchez" loading="lazy"></div></div>
+              <div class="tile-name">Stephen Sanchez</div>
+            </div>
+            <div class="w-[calc(50%_-_0.5rem)] sm:w-[calc((100%_-_2rem)/3)]">
+              <div class="tile"><div class="aspect-square overflow-hidden"><img src="{{ url_for('static', filename='images/music/kanye-west.webp') }}" alt="Kanye West" loading="lazy"></div></div>
+              <div class="tile-name">Kanye West</div>
+            </div>
+            <div class="w-[calc(50%_-_0.5rem)] sm:w-[calc((100%_-_2rem)/3)]">
+              <div class="tile"><div class="aspect-square overflow-hidden"><img src="{{ url_for('static', filename='images/music/rachmaninoff.webp') }}" alt="Sergei Rachmaninoff" loading="lazy"></div></div>
+              <div class="tile-name" data-i18n="a_rach">Сергей Рахманинов</div>
+            </div>
+            <div class="w-[calc(50%_-_0.5rem)] sm:w-[calc((100%_-_2rem)/3)]">
+              <div class="tile"><div class="aspect-square overflow-hidden"><img src="{{ url_for('static', filename='images/music/daft-punk.webp') }}" alt="Daft Punk" loading="lazy"></div></div>
+              <div class="tile-name">Daft Punk</div>
+            </div>
+            <div class="w-[calc(50%_-_0.5rem)] sm:w-[calc((100%_-_2rem)/3)]">
+              <div class="tile"><div class="aspect-square overflow-hidden"><img src="{{ url_for('static', filename='images/music/lord-huron.webp') }}" alt="Lord Huron" loading="lazy"></div></div>
+              <div class="tile-name">Lord Huron</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="mini" data-i18n="h_books">Книги</span>
+          <p class="mt-2.5 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="h_books_t"></p>
+          <div class="mt-4 grid grid-cols-3 gap-3">
+            <div>
+              <div class="tile"><div class="aspect-[2/3] overflow-hidden"><img src="{{ url_for('static', filename='images/books/idiot.webp') }}" alt="The Idiot by Fyodor Dostoevsky" loading="lazy"></div></div>
+              <div class="tile-name" data-i18n="b_idiot">«Идиот»</div>
+              <div class="tile-author" data-i18n="b_idiot_a">Ф. М. Достоевский</div>
+            </div>
+            <div>
+              <div class="tile"><div class="aspect-[2/3] overflow-hidden"><img src="{{ url_for('static', filename='images/books/narnia.webp') }}" alt="The Chronicles of Narnia by C. S. Lewis" loading="lazy"></div></div>
+              <div class="tile-name" data-i18n="b_narnia">«Хроники Нарнии»</div>
+              <div class="tile-author" data-i18n="b_narnia_a">К. С. Льюис</div>
+            </div>
+            <div>
+              <div class="tile"><div class="aspect-[2/3] overflow-hidden"><img src="{{ url_for('static', filename='images/books/lyubish.webp') }}" alt="Do You Love? by A. V. Prokopenko" loading="lazy"></div></div>
+              <div class="tile-name" data-i18n="b_lyubish">«Любишь ли ты?»</div>
+              <div class="tile-author" data-i18n="b_lyubish_a">А. В. Прокопенко</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-10 text-[18px] leading-[30px] lg:text-[24px] lg:leading-[40px] font-light text-sec" data-i18n="final"></p>
+
+      <svg class="sdg" viewBox="0 0 372 55.85" role="img" aria-label="Soli Deo Gloria">
+        <text x="0" y="40.3">SOLI DEO GLORIA</text>
+      </svg>
+
+    </div>
+  </section>
+
+  <section class="col-right lg:col-start-6 lg:col-span-3 lg:row-start-1">
+    <div class="max-w-[600px] mx-auto px-6 sm:px-10 pt-20 lg:pt-[529px] pb-10 sm:pb-12 lg:pb-[120px]">
+
+      <div class="flex flex-wrap items-center gap-3">
+        <h2 class="text-2xl lg:text-[36px] lg:leading-[40px] font-bold tracking-tight" data-i18n="proj_title">Мои проекты</h2>
+        <span class="pill mono" data-i18n="proj_tag">Backend · Go · System Design</span>
+      </div>
+
+      <div class="mt-8 space-y-5">
+
+        <article class="card p-6 sm:p-7">
+          <h3 class="text-lg font-semibold leading-snug" data-i18n="p1_title">Архиватор на базе алгоритма Хаффмана</h3>
+          <p class="mt-2.5 text-[18px] leading-[30px] font-light text-r-sec" data-i18n="p1_desc"></p>
+          <div class="mt-4 flex flex-wrap gap-2 mono">
+            <span class="chip">Go</span>
+            <span class="chip">CLI</span>
+            <span class="chip">Python Benchmarks</span>
+          </div>
+          <div class="mt-5">
+            <a class="btn btn-accent" href="https://github.com/AndyBarnv/huffman-archiver" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card p-6 sm:p-7">
+          <h3 class="text-lg font-semibold leading-snug" data-i18n="p2_title">Курс по Go от ВК</h3>
+          <p class="mt-2.5 text-[18px] leading-[30px] font-light text-r-sec" data-i18n="p2_desc"></p>
+          <div class="mt-4 flex flex-wrap gap-2 mono">
+            <span class="chip">Go</span>
+            <span class="chip">Backend</span>
+            <span class="chip">VK Education</span>
+          </div>
+          <div class="mt-5">
+            <a class="btn btn-accent" href="https://github.com/AndyBarnv/golang-project-andybarnv" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card p-6 sm:p-7">
+          <h3 class="text-lg font-semibold leading-snug" data-i18n="p3_title">HwProj</h3>
+          <p class="mt-2.5 text-[18px] leading-[30px] font-light text-r-sec" data-i18n="p3_desc"></p>
+          <div class="mt-4 flex flex-wrap gap-2 mono">
+            <span class="chip">C# / .NET</span>
+            <span class="chip">LINQ-to-SQL</span>
+            <span class="chip">Entity Framework</span>
+          </div>
+          <div class="mt-5">
+            <a class="btn btn-accent" href="https://github.com/AndyBarnv/HwProj-2.0.1" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="pt-14">
+        <h2 class="text-2xl font-bold tracking-tight" data-i18n="contacts_title">Контакты</h2>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a class="btn" href="https://t.me/AndyBarnv" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2 .01 7Z"/></svg>
+            <span>Telegram</span>
+          </a>
+          <a class="btn" href="https://github.com/AndyBarnv" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="btn" href="https://www.instagram.com/andrew_barnv/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9c-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg>
+            <span>Instagram</span>
+          </a>
+          <button class="btn" id="emailBtn" type="button" title="andybaranov07@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>
+            <span class="mono">andybaranov07@gmail.com</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
