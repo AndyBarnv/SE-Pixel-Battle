@@ -9,7 +9,7 @@ from flask import (
     session,
 )
 
-from db import get_db
+from db import get_session, immediate_transaction
 from security import csrf_protected, login_required
 from services import PaintError, apply_pixel, get_board_state
 
@@ -27,7 +27,7 @@ def no_store(response):
 @bp.get("/board")
 @login_required
 def get_board():
-    return jsonify(get_board_state(get_db(), session["user"]))
+    return jsonify(get_board_state(get_session(), session["user"]))
 
 
 @bp.post("/paint")
@@ -57,17 +57,16 @@ def paint():
     if not isinstance(color, str) or not HEX_COLOR.fullmatch(color):
         abort(400, description="Цвет должен быть в формате #RRGGBB.")
 
-    db = get_db()
-    db.execute("BEGIN IMMEDIATE")
     try:
-        result = apply_pixel(db, session["user"], x, y, color.lower())
+        with immediate_transaction() as db_session:
+            result = apply_pixel(
+                db_session, session["user"], x, y, color.lower()
+            )
     except PaintError as error:
-        db.rollback()
         response = jsonify({"error": error.message})
         response.status_code = error.status
         if error.retry_after is not None:
             response.headers["Retry-After"] = str(error.retry_after)
         return response
 
-    db.commit()
     return jsonify(result)

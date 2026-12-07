@@ -13,7 +13,7 @@ from flask import (
     url_for,
 )
 
-from db import get_db
+from db import get_session
 from security import validate_csrf
 from services import ensure_user
 
@@ -124,9 +124,9 @@ def callback():
     session.permanent = True
     session["user"] = {"id": yandex_id, "name": name, "avatar": avatar_url}
 
-    db = get_db()
-    ensure_user(db, session["user"])
-    db.commit()
+    db_session = get_session()
+    ensure_user(db_session, session["user"])
+    db_session.commit()
 
     return redirect(url_for("main.magic"))
 

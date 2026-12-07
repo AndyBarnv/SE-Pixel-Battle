@@ -20,6 +20,7 @@ Flask-приложение, объединяющее личную страниц
 - Python 3.9+
 - Flask 3.1
 - SQLite
+- SQLAlchemy 2.x ORM
 - requests
 - python-dotenv
 - Vanilla JavaScript
@@ -31,7 +32,8 @@ Flask-приложение, объединяющее личную страниц
 SE-Pixel-Battle/
 ├── app.py              # фабрика приложения, blueprint'ы, обработчики ошибок
 ├── config.py           # конфигурация из переменных окружения
-├── db.py               # SQLite, миграции и жизненный цикл подключения
+├── db.py               # engine, сессии, миграции и жизненный цикл БД
+├── models.py           # ORM-модели User, Pixel, Event
 ├── services.py         # пользователи, заряды, холст, события
 ├── security.py         # CSRF и login_required
 ├── auth.py             # Yandex OAuth: login / callback / logout
